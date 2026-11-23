@@ -8,3 +8,10 @@ function add_two_numbers(number_1, number_2) {
 const add_two_number = (number_1, number_2) => {
 	return number_1 + number_2;
 };
+
+// get random number between two integers
+function getRandomInt(min, max) {
+	min = Math.ceil(min);
+	max = Math.floor(max);
+	return Math.floor(Math.random() * (max - min + 1)) + min;
+}

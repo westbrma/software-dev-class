@@ -2,17 +2,14 @@
 <script type="importmap">
     {
       "imports": {
-        "vue": "https://esm.sh/vue"
+        "vue": "https://esm.sh/vue@3.5.46",
+        "vue/jsx-runtime": "https://esm.sh/vue@3.5.46/jsx-runtime"
       }
     }
   </script>
-<script type="module" src="app.js"></script>
-
 <body>
-	<div id="app">
-		<h1>{{ message }}</h1>
-		<button @click="count++">Count is: {{ count }}</button>
-	</div>
+	<div id="app"></div>
+	<script type="module" src="jsx-loader.js"></script>
 </body>
 
 </html>
