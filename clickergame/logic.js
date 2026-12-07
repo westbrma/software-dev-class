@@ -55,5 +55,6 @@ function start_game() {
 	already_clicked = false;
 	time = GAME_TIME;
 	clearInterval(timer);
-	timer = setInterval(on_tick, 1000);
+	timer = setInterval(on_tick, 500);
+	el_button.onpointerenter = button_clicked;
 }
