@@ -1,0 +1,14 @@
+#button {
+	position: fixed;
+	top: 100;
+	left: 100;
+	transition: top 1s, left 1s
+}
+
+#button:hover {
+	opacity: .5;
+}
+
+#score {
+	font-size: 30px;
+}
