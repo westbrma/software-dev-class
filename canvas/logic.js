@@ -29,19 +29,37 @@ async function start() {
 		on_frame(ticker.deltaTime);
 	});
 
-	make_box(0xff0000, 100);
+	make_box(0xffffff, 100);
 	make_box(0x00ff00, 300);
+}
+
+function testForAABB(object1, object2) {
+	const bounds1 = object1.getBounds();
+	const bounds2 = object2.getBounds();
+
+	return (
+		bounds1.x < bounds2.x + bounds2.width &&
+		bounds1.x + bounds1.width > bounds2.x &&
+		bounds1.y < bounds2.y + bounds2.height &&
+		bounds1.y + bounds1.height > bounds2.y
+	);
 }
 
 function on_frame(deltaTime) {
 	const g = boxes[0];
-	g.y += deltaTime * 1;
+	//g.y += deltaTime * 1;
 	if (keysPressed.has('ArrowRight')) {
 		g.x += 1 * deltaTime;
 	} else if (keysPressed.has('ArrowLeft')) {
 		g.x -= 1 * deltaTime;
 	} else if (keysPressed.has('Space')) {
 		g.y -= 20 * deltaTime;
+	}
+
+	if (testForAABB(g, boxes[1])) {
+		g.tint = 0x0000ff;
+	} else {
+		g.tint = 0xff0000;
 	}
 }
 
