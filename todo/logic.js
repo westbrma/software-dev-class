@@ -34,7 +34,7 @@ function render_table() {
 		<td>${t.status}</td>
 		<td><a onClick="edit_task(${index})">Edit</a></td>
 		<td><a>Move Down</a></td>
-		<td><a>Move Up</a></td>`;
+		<td><a>Move Up</a></td></tr>`;
 		row_html.push(row);
 		index += 1;
 	}
